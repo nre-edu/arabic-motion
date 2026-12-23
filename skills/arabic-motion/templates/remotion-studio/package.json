@@ -1,0 +1,22 @@
+{
+  "name": "arabic-motion-remotion-starter",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts ArabicReel out/reel.mp4",
+    "render:youtube": "remotion render src/index.ts ArabicYouTube out/youtube.mp4"
+  },
+  "dependencies": {
+    "remotion": "4.0.540",
+    "@remotion/cli": "4.0.540",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "19.2.3",
+    "@types/react-dom": "19.2.3"
+  }
+}

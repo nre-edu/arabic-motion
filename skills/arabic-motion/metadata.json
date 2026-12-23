@@ -1,8 +1,8 @@
 {
   "name": "arabic-motion",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "author": "د. محمد رفعت (nre-edu)",
-  "description": "Arabic-first motion video assembler and guide: the user prepares the script (with voice tags), the narration audio, images or infographics and a style reference (a video, an infographic or a Pinterest image); the skill checks the inputs, analyses the reference style, syncs to the voice and renders an MP4 with RTL-correct Arabic text and sound effects. Use for موشن جرافيك، ركّب الفيديو، فيديو مثل هذا المرجع، ريل من صوري وصوتي، motion graphics from my assets. Not for writing scripts, generating voice or images, posters, or slide decks.",
+  "description": "Arabic-first motion graphics and video production: choose Reel or YouTube, develop a brief or preserve ready assets, plan and verify local tools, and render with Remotion or the project's existing engine. Use for موشن جرافيك، ريل، فيديو يوتيوب، دليل تطبيق، تركيب الفيديو، or Arabic motion from a brief or supplied material. Not for static designs or slide decks.",
   "language": "ar",
   "license": "MIT",
   "entry_points": {
@@ -14,10 +14,12 @@
       "السؤال عما يجب تجهيزه لفيديو موشن",
       "فيديو بأسلوب مرجع: فيديو أو إنفوجراف أو صورة من Pinterest",
       "Assemble Arabic voiceover and images into a motion video",
-      "متابعة مشروع موشن قائم"
+      "متابعة مشروع موشن قائم",
+      "بدء فيديو من فكرة جديدة واختيار ريل أو يوتيوب",
+      "تحضير دليل فيديو لتطبيق من تسجيل الواجهة"
     ],
     "do_not_use_when": [
-      "كتابة سكربت أو توليد صوت أو صور",
+      "كتابة سكربت أو توليد صوت أو صور بلا طلب إنتاج فيديو",
       "صورة ثابتة أو بوستر بلا حركة",
       "عرض تقديمي بشرائح",
       "شرح خطوات After Effects أو Premiere",
@@ -25,6 +27,11 @@
     ]
   },
   "references": [
+    {
+      "file": "references/studio.md",
+      "title": "دليل التشغيل الموحّد",
+      "summary": "اختيار المقاس والمحرك والتجهيز دون تثبيت زائد."
+    },
     {
       "file": "references/checklist.md",
       "title": "تشيك ليست الموشن جرافيك: من الفكرة إلى فيديو MP4",
