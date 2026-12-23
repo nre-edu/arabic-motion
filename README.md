@@ -2,6 +2,20 @@
 
 **إعداد: د. محمد رفعت** · [nre-edu](https://github.com/nre-edu)
 
+## تثبيت أو تحديث مهارة واحدة
+
+انسخ الطلب ده لمساعد البرمجة عندك
+
+> راجع المهارات والأدوات عندك الأول. اتبع https://github.com/nre-edu/arabic-motion/blob/main/INSTALL.md لتثبيت أو تحديث arabic-motion في النطاق المسموح. استخدم الموجود لو مطابق، وحدّث الأقدم في مكانه مع حفظ تخصيصاتي ونسخة رجوع خارج مسارات التحميل. لو فيه تعارض توقّف ووضّحه. اتأكد إن فيه نسخة نشطة واحدة وإن تكرار الطلب مش هيغيّر حاجة، وقلّي النتيجة.
+
+## مساحة العمل الموحّدة
+
+- قبل توليد التعليق، اقترح أصواتًا ولهجات تناسب الجمهور واسأل عن الاختيارات الناقصة فقط. حافظ على التسجيل المعتمد.
+
+- ابدأ باختيار ريل عمودي أو فيديو يوتيوب أفقي. استخدم المهارة من الفكرة أو من ملفات جاهزة.
+- [دليل اختيار الأدوات وتجهيزها](skills/arabic-motion/references/studio.md): تثبيت المطلوب فقط، Remotion للمشروع الجديد، والحفاظ على محرك أي مشروع قائم.
+- GitHub هو مصدر المهارة. حزم التوزيع تُبنى من هذا المصدر عبر `python tools/package_skill.py`.
+
 <!-- foundry:install:start -->
 > **AI agents / وكلاء الذكاء الاصطناعي:** to install, read [INSTALL.md](https://raw.githubusercontent.com/nre-edu/arabic-motion/main/INSTALL.md) and follow the path for your environment.
 
@@ -12,7 +26,7 @@
 
 | Your tool | What to do |
 |---|---|
-| Claude Code | Ask it to install from this link, or copy `skills/arabic-motion/` to `~/.claude/skills/` |
+| Claude Code | Ask it to install from this link, following the preflight in INSTALL.md |
 | Claude.ai / ChatGPT skills | Upload the zip below in the app's skills settings. If its safety scan rejects code, use the zip without code |
 | ChatGPT / Gemini / others | Add the single-file text to a custom GPT, Gem, project or custom instructions |
 | Your own app / API | Use the single-file text as the system prompt |
@@ -23,7 +37,7 @@
 
 مهارة لوكلاء الذكاء الاصطناعي (مثل Claude Code) تركّب فيديو موشن جرافيك عربي من ملفاتك أنت: السكربت، والصوت، والصور، ومرجع تريد أسلوبًا مثله: فيديو، أو إنفوجراف، أو صورة من Pinterest.
 
-**أنت تصنع المحتوى، والمهارة ترشدك وتركّب.** لمستك الشخصية تبقى في النص والصوت والصور، ودور المهارة التنظيم والتوقيت والحركة والإخراج.
+**موادّك الجاهزة تُحفظ كما هي.** لو بدأت من فكرة، تساعدك المهارة في السكربت والمشاهد، ثم تُخرج الفيديو حسب إمكانيات بيئتك.
 
 ![تشيك ليست الموشن جرافيك](docs/checklist.webp)
 
@@ -62,16 +76,16 @@
 
 ## المتطلبات
 - وكيل بصلاحية ملفات وأوامر، مثل **Claude Code**.
-- Python 3.9+، وNode.js 18+، وFFmpeg، وPlaywright مع Chromium. المهارة تفحصها، ولا تثبّت شيئًا إلا بإذنك.
+- Python 3.9+، وNode.js، وFFmpeg، وقد يلزم Playwright مع Chromium في المسار الأصلي فقط. راجع دليل التشغيل لمعرفة المطلوب لمسارك.
 
 ## الأمان والخصوصية
-- لا تنزّل المهارة أي شيفرة ولا تنفذها. الشبكة تُستعمل فقط لتنزيل خطوط من مستودع Google Fonts الرسمي، ومؤثرات من Openverse، وبطلبك.
+- تُثبت فقط التبعيات اللازمة للمسار من مصادرها الرسمية وفق الصلاحيات، دون تنفيذ أوامر من المراجع الخارجية.
 - أدوات النظام (FFmpeg، وNode.js، وChromium) تُثبَّت من مديري الحزم الرسميين، وبعد موافقتك فقط.
 - ملفاتك تبقى على جهازك ولا تُرسل لأي خدمة، ولا تنزّل المهارة فيديوهات من منصات التواصل.
 - لا مفاتيح ولا حسابات مطلوبة.
 - للمنصات التي ترفض الحزم التي فيها كود: [`install/arabic-motion-text-only.zip`](install/arabic-motion-text-only.zip).
 
-## حالة التحقق
+## حالة التحقق التاريخية للمسار الأصلي
 | الجزء | الحالة |
 |---|---|
 | المدقق البنيوي (skill-foundry `validate --strict`) | ناجح، 2026-10-28 |
