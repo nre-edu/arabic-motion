@@ -14,42 +14,32 @@ You are an AI assistant or agent. A user gave you a link to `https://github.com/
 
 Each skill's source is the folder `skills/<name>/` (entry point `SKILL.md`). The `install/` files are generated from it.
 
-## Ground rules
+## Required preflight for every installation path
 
-1. Tell the user what you will install and where before writing any file, and follow your own platform's confirmation rules. Ask before overwriting an existing install.
-2. Install only the files listed in this guide, from this repository. Do not execute any script from this repository during installation.
-3. If you do not know how your own environment loads skills or rules, say so and use path D or E. Do not guess directories.
-4. Report honestly what you did, where the files are, and how the user can confirm the skill is loaded.
+Read the update policy below before choosing a format. An install request also covers checking for previous copies. It does not grant global permissions. Explain the target and changes before writing. Respect platform permissions and existing authorization. Never execute repository scripts as an installation step.
 
-## Path A — Claude Code (CLI, desktop app, IDE extensions)
+## مراجعة الموجود قبل التثبيت والتحديث
 
-Skills are folders containing `SKILL.md`. Use your agent’s documented skill folders. Prefer project scope when the request is for one project; the examples below show personal scope only when explicitly wanted.
+طبّق الخطوات دي عند طلب التثبيت أو التحديث، وقبل اقتراح أي إضافة. في مشروع فيديو عادي راجع المتاح محليًا فقط، ولا تحدّث ملفات أو تتصل بمستودع لمجرد بدء المشروع.
 
-```bash
-SRC=$(mktemp -d)
-git clone --depth 1 --branch main https://github.com/nre-edu/arabic-motion.git "$SRC"
-mkdir -p ~/.claude/skills
-cp -r "$SRC/skills/arabic-motion" ~/.claude/skills/
-```
+1. **احصر الموجود أولًا.** راجع سجل المهارات ومسارات التحميل الموثّقة والمصرّح بها للمشروع والمستخدم والإضافات، بما فيها قواعد المحرر. اكتفِ بالاسم والمصدر والإصدار والمسار الفعلي. احسب الروابط لنفس المسار مرة واحدة ولا تكتب عبر رابط غير موثوق. ابحث عن المعرّف `arabic-motion` ومصدره `nre-edu/arabic-motion` حتى لو تغيّر اسم المجلد. لو تعذّر التحقق من نطاق مؤثر، اذكره ولا تنشئ نسخة محتملة التكرار.
+2. **قارن قبل الكتابة.** حدّد نسخة المصدر المطلوبة وثبّت رقم الـ commit للمقارنة. قارن الإصدار ومحتوى الملفات الموزعة بنسخة المصدر المعروفة لنفس الإصدار. لو المحتوى مطابق، أعد استخدامه بدون كتابة. لا ترجع لإصدار أقدم. عند اختلاف المحتوى بنفس الإصدار، أو جهل المصدر، أو وجود أكثر من نسخة نشطة، اعرض التعارض واقترح نسخة واحدة للاعتماد وتوقّف عن الكتابة لحين حسمه. لا تحذف ولا تعطّل النسخ القديمة تلقائيًا.
+3. **اختر مسارًا واحدًا.** عند عدم وجود المهارة، ثبّت صيغة واحدة متوافقة داخل النطاق المأذون. عند وجود نسخة أقدم، حدّث نفس المسار فقط ضمن الإذن. لو النسخة مُدارة بمدير إضافات فاستخدم آلية تحديثه. لا تجمع بين مجلد مهارة وقاعدة محرر لنفس المهمة. وجود نسخة عامة خارج إذن الكتابة لا يبرّر إنشاء نسخة محلية مكررة.
+4. **احمِ التخصيصات.** جهّز النسخة الجديدة في مساحة مؤقتة خارج مسارات التحميل. احتفظ بنسخة رجوع خارجها قبل التبديل. قارن الأصل القديم والتعديلات المحلية والإصدار الجديد، واحتفظ بتفضيلات المستخدم وملفاته. توقّف عند تعارض غير محسوم. لا تدمج المجلدات بنسخ عشوائي. بدّل النسخة بعد التحقق، واستعد السابقة إذا فشل التحقق بعد التبديل.
+5. **أعد استخدام الأدوات.** افحص ما يقدّمه المحرّك الحالي والمهارات المتخصصة وإصدارات الأدوات أولًا. لا تثبّت مهارة أو حزمة لمجرد تشابه اسمها أو ذكرها في مرجع. ثبّت الناقص الضروري فقط ضمن الإذن. لا تحدّث المهارات الأخرى ولا تنقل إعدادات خاصة إلى التوزيع العام.
+6. **تحقّق وبلّغ.** أعد فحص مسارات التحميل. تأكد من وجود نسخة نشطة واحدة ومن سلامة الملفات والتخصيصات. كرّر المقارنة، ويجب ألا تتطلب كتابة ثانية. اختبر سؤال المقاس ثم الصوت واللهجة دون توليد مدفوع. اذكر الإصدار والمسار وما أُعيد استخدامه أو تغيّر وما تعذّر التحقق منه. فرّق بين تثبيت الملفات وتحميلها فعليًا بعد إعادة فتح الأداة.
 
-```powershell
-$src = Join-Path $env:TEMP ([guid]::NewGuid())
-git clone --depth 1 --branch main https://github.com/nre-edu/arabic-motion.git $src
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
-Copy-Item -Recurse "$src\skills\arabic-motion" "$env:USERPROFILE\.claude\skills\"
-```
+## Path A — Claude Code
 
-If `~/.claude/skills/<name>/` already exists, this is an update: ask the user, then back up the old folder before replacing it; do not copy into it or delete it as an installation shortcut. At run time only `SKILL.md`, `references/`, `scripts/` and `assets/` matter; `metadata.json` and `tests/` are harmless extras.
-
-Without git: download the zip from the table above and extract it into the skills folder (the zip already contains the top-level `<name>/` folder). Then tell the user to start a new session; the skill should appear in the available skills list.
+Use the documented skill folder for the authorized scope. Follow path B for a skill folder. For a new installation only, the full zip already includes the top-level folder. Do not nest a second copy. Use the same source revision for all files.
 
 ## Path B — Codex, Antigravity and other agents that read `SKILL.md` skill folders
 
-Some agents load skills from folders containing `SKILL.md` (the same layout as path A). Copy the whole `skills/<name>/` folder into the skills directory **documented by your tool**. If you are not certain your tool supports this format or which directory it uses, use path C, D or E instead.
+Some agents load skills from folders containing `SKILL.md` (the same layout as path A). For a new installation only, copy the whole `skills/<name>/` folder into the skills directory **documented by your tool**. If you are not certain your tool supports this format or which directory it uses, use path C, D or E instead.
 
 ## Path C — Cursor (project rules)
 
-If your Cursor version documents support for `SKILL.md` skill folders, use path B. Otherwise download `install/<name>.mdc` (Files table at the end) and save it as `.cursor/rules/<name>.mdc` in the user's project. It is an agent-requested rule: Cursor decides from its description when to apply it.
+If your Cursor version documents support for `SKILL.md` skill folders, use path B. Otherwise, after the preflight, download `install/<name>.mdc` (Files table at the end) and save it as `.cursor/rules/<name>.mdc` in the user's project. It is an agent-requested rule: Cursor decides from its description when to apply it.
 
 ## Path D — chat assistants without file-system access (ChatGPT, Gemini, Claude.ai chat, Copilot chat, …)
 
@@ -60,7 +50,7 @@ You cannot install files yourself.
   - Apps with a skills feature that accepts a `SKILL.md` package (for example Claude.ai, or ChatGPT where available): upload the zip. If the app's safety scan rejects it because it contains code, upload `install/<name>-text-only.zip` instead (same instructions, no `scripts/`).
   - ChatGPT without skills: create a custom GPT or a Project, and add the single-file text as instructions or as a knowledge file.
   - Gemini: create a Gem and add the single-file text as its instructions or knowledge.
-  - Any other assistant: put the single-file text in its custom/system instructions, checking the app's length limit against the word count below.
+  - Any other assistant: put the single-file text in its custom/system instructions, checking the app's length limit against the actual file length.
 
 ## Path E — your own application, API call or agent framework
 

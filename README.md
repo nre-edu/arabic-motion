@@ -2,7 +2,15 @@
 
 **إعداد: د. محمد رفعت** · [nre-edu](https://github.com/nre-edu)
 
+## تثبيت أو تحديث مهارة واحدة
+
+انسخ الطلب ده لمساعد البرمجة عندك
+
+> راجع المهارات والأدوات عندك الأول. اتبع https://github.com/nre-edu/arabic-motion/blob/main/INSTALL.md لتثبيت أو تحديث arabic-motion في النطاق المسموح. استخدم الموجود لو مطابق، وحدّث الأقدم في مكانه مع حفظ تخصيصاتي ونسخة رجوع خارج مسارات التحميل. لو فيه تعارض توقّف ووضّحه. اتأكد إن فيه نسخة نشطة واحدة وإن تكرار الطلب مش هيغيّر حاجة، وقلّي النتيجة.
+
 ## مساحة العمل الموحّدة
+
+- قبل توليد التعليق، اقترح أصواتًا ولهجات تناسب الجمهور واسأل عن الاختيارات الناقصة فقط. حافظ على التسجيل المعتمد.
 
 - ابدأ باختيار ريل عمودي أو فيديو يوتيوب أفقي. استخدم المهارة من الفكرة أو من ملفات جاهزة.
 - [دليل اختيار الأدوات وتجهيزها](skills/arabic-motion/references/studio.md): تثبيت المطلوب فقط، Remotion للمشروع الجديد، والحفاظ على محرك أي مشروع قائم.
@@ -18,7 +26,7 @@
 
 | Your tool | What to do |
 |---|---|
-| Claude Code | Ask it to install from this link, or copy `skills/arabic-motion/` to `~/.claude/skills/` |
+| Claude Code | Ask it to install from this link, following the preflight in INSTALL.md |
 | Claude.ai / ChatGPT skills | Upload the zip below in the app's skills settings. If its safety scan rejects code, use the zip without code |
 | ChatGPT / Gemini / others | Add the single-file text to a custom GPT, Gem, project or custom instructions |
 | Your own app / API | Use the single-file text as the system prompt |
