@@ -22,6 +22,17 @@ class Release(unittest.TestCase):
             self.assertIn("فاسأل عن الناقص فقط", text)
             self.assertNotIn("تفضيل المشروع المحلي", text)
 
+    def test_direction(self):
+        guide = (SRC / "references/direction.md").read_text(encoding="utf8")
+        self.assertIn("Copyright (c) 2026 Smarty", guide)
+        self.assertIn("references/direction.md", (SRC / "SKILL.md").read_text(encoding="utf8"))
+        for ext in ("md", "mdc"):
+            self.assertIn(guide.strip(), (DIST / ("arabic-motion." + ext)).read_text(encoding="utf8"))
+        for suffix in ("", "-text-only"):
+            with ZipFile(DIST / ("arabic-motion" + suffix + ".zip")) as z:
+                self.assertIn("arabic-motion/references/direction.md", z.namelist())
+                self.assertEqual("arabic-motion/scripts/check_shots.py" in z.namelist(), not suffix)
+
     def test_packages(self):
         meta = json.loads((SRC / "metadata.json").read_text(encoding="utf8"))
         self.assertEqual(meta["name"], "arabic-motion")
