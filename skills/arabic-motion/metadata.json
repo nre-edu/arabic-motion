@@ -1,6 +1,6 @@
 {
   "name": "arabic-motion",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "author": "د. محمد رفعت (nre-edu)",
   "description": "Arabic-first motion graphics and video production: choose Reel or YouTube, develop a brief or preserve ready assets, plan and verify local tools, and render with Remotion or the project's existing engine. Use for موشن جرافيك، ريل، فيديو يوتيوب، دليل تطبيق، تركيب الفيديو، or Arabic motion from a brief or supplied material. Not for static designs or slide decks.",
   "language": "ar",
@@ -76,6 +76,11 @@
       "file": "references/qa-delivery.md",
       "title": "الفحص والتسليم",
       "summary": "الفحص الداخلي والمقارنة بالمرجع والتسليم؛ يُقرأ قبل كل معاينة."
+    },
+    {
+      "file": "references/direction.md",
+      "title": "الإخراج واستمرارية اللقطات",
+      "summary": "تخطيط اللقطات والتكلفة والمونتاج ومراجعة القطعات عند الحاجة."
     }
   ]
 }
